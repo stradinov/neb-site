@@ -40,8 +40,8 @@ py collect.py --input respuesta.json --dry-run
 
 - **Datos externos.** Todo lo que llega de la API se valida antes de escribirse: la versión contra un patrón estricto, las cifras como enteros, las fechas como fechas. Si algo no valida, la construcción falla y no queda `dist/`.
 - **Política de contenido.** GitHub Pages no permite fijar cabeceras, así que la política va en un `<meta>`: `default-src 'self'` y un único script en línea admitido por su hash. No hay estilos en línea.
-- **Token de tráfico.** El secreto `NEB_TRAFFIC_TOKEN` es un token de acceso personal detallado, limitado al repositorio `stradinov/neb`, con el permiso «Administration: read» (GitHub no ofrece uno menor para el tráfico) y vencimiento. Se guarda como secreto del ambiente `traffic`, restringido a la rama `main`, y solo lo lee el trabajo `collect`; los trabajos que construyen y publican no lo reciben. `collect.py` no imprime el token, las cabeceras ni la respuesta cruda, y no sigue redirecciones.
-- **Si la colecta falla** (token vencido, API caída), el flujo queda marcado con error y la página se publica con el último dato guardado.
+- **Token de tráfico.** El secreto `NEB_TRAFFIC_TOKEN` es un token de acceso personal detallado, limitado al repositorio `stradinov/neb`, con el permiso «Administration: read» (GitHub no ofrece uno menor para el tráfico) y sin vencimiento: se revoca a mano en la cuenta. Se guarda como secreto del ambiente `traffic`, restringido a la rama `main`, y solo lo lee el trabajo `collect`; los trabajos que construyen y publican no lo reciben. `collect.py` no imprime el token, las cabeceras ni la respuesta cruda, y no sigue redirecciones.
+- **Si la colecta falla** (token revocado, API caída), el flujo queda marcado con error y la página se publica con el último dato guardado.
 - **Dominio.** Para retirar el sitio, primero se borra el registro `CNAME neb` de la zona y después se despublica Pages. En el orden inverso, otra cuenta podría reclamar el subdominio.
 
 ## Licencia
