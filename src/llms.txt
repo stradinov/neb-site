@@ -1,0 +1,50 @@
+# Neb
+
+> Neb es una metodología de trabajo para Claude Code, distribuida como plugin de código abierto (licencia MIT). Establece fases, puntos de aprobación y registros trazables para el desarrollo asistido por IA: el agente sigue un método explícito y las decisiones relevantes las aprueba una persona. Lo desarrolla y mantiene Onibex, que lo utiliza a diario en sus propios proyectos.
+
+## Estado del proyecto
+
+Cifras generadas automáticamente a partir del repositorio público. Corte: {{ cutoff_long }}.
+
+- Versión actual: {{ version }}, del {{ version_date_long }}
+- Versiones publicadas desde junio de 2026: {{ releases }}
+- Commits en la rama principal: {{ commits }}
+{{#clones}}- Clones únicos en los 14 días previos al {{ clones_date_long }}: {{ clones_uniques }}. Incluye actualizaciones automáticas; no equivale a personas
+{{/clones}}- Licencia: MIT, sin costo de uso
+- Fuente de las cifras: https://github.com/stradinov/neb
+
+## Cómo funciona
+
+Cada requerimiento recorre nueve fases: clarificación, estimación, propuesta, implementación, validación, control de cambios, producción, documentación y retroalimentación. El agente lleva la iniciativa y se detiene en tres puntos para esperar una autorización explícita: la aprobación del plan, la autorización del cambio y la autorización de la entrega.
+
+Neb se ensambla en tres capas al iniciar la sesión. Cada capa acota o amplía la anterior; ninguna la relaja.
+
+- Núcleo de Neb: plugin de código abierto con las fases, los puntos de aprobación, los registros y el vocabulario.
+- Capa del equipo (overlay): repositorio de la organización con sus perfiles de proyecto, convenciones, revisores y reglas de entrega.
+- Capa personal: idioma, atajos y reglas de cada integrante.
+
+El núcleo se actualiza sin modificar la capa del equipo, y esta cambia sin modificar el núcleo. Cada requerimiento deja un registro versionado junto al código.
+
+## Instalación
+
+En Claude Code se pega este prompt, que instala, reinstala y actualiza:
+
+    Instala o actualiza Neb siguiendo https://raw.githubusercontent.com/stradinov/neb/main/INSTALL.md
+
+Después se abre una sesión nueva y se ejecuta `/wakeup`, el recorrido inicial que crea el espacio de trabajo y guía la definición del primer perfil de proyecto.
+
+## Documentación
+
+- [Guía del usuario](https://github.com/stradinov/neb/blob/main/docs/user-guide.md): instalación, configuración del entorno y creación de la capa del equipo
+- [Funcionamiento interno](https://github.com/stradinov/neb/blob/main/docs/how-it-works.md): fases, perfiles de proyecto, mecanismo de arranque y registros
+- [Instalación paso a paso](https://github.com/stradinov/neb/blob/main/INSTALL.md): las instrucciones que sigue Claude al instalar o actualizar
+- [Historial de cambios](https://github.com/stradinov/neb/blob/main/CHANGELOG.md): las {{ releases }} versiones, con el detalle de cada una
+- [Compromisos de Neb](https://github.com/stradinov/neb/blob/main/methodology/promises.md): lo que Neb garantiza, con criterios verificables
+- [Contribuciones](https://github.com/stradinov/neb/blob/main/CONTRIBUTING.md): procedimiento para proponer cambios al núcleo
+
+## Solicitudes y contacto
+
+- [Solicitudes de funciones](https://github.com/stradinov/neb/issues): se proponen y se discuten en GitHub, de forma pública
+- [Repositorio](https://github.com/stradinov/neb)
+- Contacto para adoptar Neb en una organización: robot@onibex.com
+- Sitio: {{ canonical }}

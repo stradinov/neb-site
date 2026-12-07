@@ -1,0 +1,6 @@
+dist/
+dist.tmp/
+__pycache__/
+*.pyc
+# El registro de los requerimientos no se versiona en este repo.
+changes/

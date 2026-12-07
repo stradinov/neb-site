@@ -1,0 +1,111 @@
+name: Publicar
+
+# Solo estos tres disparadores. Nunca pull_request ni pull_request_target:
+# el trabajo «collect» lleva un secreto.
+on:
+  schedule:
+    - cron: "17 12 * * *" # 06:17, hora del centro de México
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    name: Colectar clones
+    if: github.repository == 'stradinov/neb-site'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # El token es secreto del ambiente «traffic», restringido a la rama main:
+    # un flujo empujado en otra rama no puede leerlo.
+    environment: traffic
+    permissions:
+      contents: write # commit de data/clones.json
+    env:
+      HAS_TOKEN: ${{ secrets.NEB_TRAFFIC_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Sin token todavía
+        if: env.HAS_TOKEN != 'true'
+        run: echo "::notice::NEB_TRAFFIC_TOKEN no está configurado; se publica sin colectar clones."
+
+      - name: Colectar
+        if: env.HAS_TOKEN == 'true'
+        env:
+          NEB_TRAFFIC_TOKEN: ${{ secrets.NEB_TRAFFIC_TOKEN }}
+        run: python3 collect.py
+
+      - name: Confirmar los datos
+        if: env.HAS_TOKEN == 'true'
+        run: |
+          set -eu
+          cambios="$(git status --porcelain -- data/clones.json)"
+          if [ -z "$cambios" ]; then
+            echo "Sin cambios en data/clones.json."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- data/clones.json
+          git commit -m "data: clones al $(TZ=Etc/GMT+6 date +%F)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+  build:
+    name: Construir
+    needs: collect
+    # Si la colecta falla, se construye igual con el último dato guardado.
+    if: ${{ !cancelled() && github.repository == 'stradinov/neb-site' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Pruebas
+        run: python3 -m unittest discover -s tests
+
+      - name: Construir
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # solo sube el límite de la API pública
+          SITE_BASE_URL: ${{ vars.SITE_BASE_URL }} # definida = ambiente de revisión (noindex)
+        run: |
+          set -eu
+          if [ -n "$SITE_BASE_URL" ]; then
+            python3 build.py --base-url "$SITE_BASE_URL" --noindex
+          else
+            python3 build.py
+          fi
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+
+  deploy:
+    name: Publicar
+    needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Aquí no corre código del repo: solo la acción que publica el artefacto.
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

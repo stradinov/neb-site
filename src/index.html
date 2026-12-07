@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{ csp }}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neb — Metodología de trabajo para Claude Code</title>
+<meta name="description" content="Neb establece fases, puntos de aprobación y registros trazables para el desarrollo asistido por IA con Claude Code. Código abierto, licencia MIT.">
+{{#noindex}}<meta name="robots" content="noindex">
+{{/noindex}}<link rel="canonical" href="{{ canonical }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Neb — Metodología de trabajo para Claude Code">
+<meta property="og:description" content="Fases, puntos de aprobación y registros trazables para el desarrollo asistido por IA.">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:locale" content="es_MX">
+<meta name="theme-color" content="#001434">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{{{ jsonld }}}</script>
+</head>
+<body>
+<div class="page">
+
+<header class="w top">
+<a href="#inicio" class="brand">Neb</a>
+<nav aria-label="Principal" class="nav">
+<a href="#flujo" class="nl">Flujo</a>
+<a href="#capas" class="nl">Capas</a>
+<a href="#instalacion" class="nl">Instalación</a>
+<a href="#documentacion" class="nl">Documentación</a>
+<a href="https://github.com/stradinov/neb" class="nav-star"><svg aria-hidden="true" class="ico" viewBox="0 0 16 16" width="15" height="15" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Estrella en GitHub{{#stars}}<span class="star-n" aria-label="{{ stars }} estrellas">{{ stars }}</span>{{/stars}}</a>
+</nav>
+</header>
+
+<main>
+<section id="inicio" class="w hero">
+<a href="https://github.com/stradinov/neb/blob/main/CHANGELOG.md" class="mono pill">v{{ version }} · {{ version_date_short }} · licencia MIT</a>
+<h1 class="h1">Metodología de trabajo para Claude Code</h1>
+<p class="lead narrow">Neb establece fases, puntos de aprobación y registros trazables para el desarrollo asistido por IA. El agente sigue un método explícito y las decisiones relevantes las aprueba una persona.</p>
+<div class="prompt">
+<p class="mono prompt-text"><span class="d">&gt; </span><span id="prompt-text">Instala o actualiza Neb siguiendo https://raw.githubusercontent.com/stradinov/neb/main/INSTALL.md</span></p>
+<button type="button" id="copy" class="copy" aria-live="polite">Copiar</button>
+</div>
+<p class="s sm">Se pega en Claude Code. El mismo prompt instala, reinstala y actualiza. <a href="https://github.com/stradinov/neb/blob/main/docs/user-guide.md">Guía del usuario</a></p>
+<div id="copied" class="copied" hidden>
+<p class="copied-text">Prompt copiado. Una estrella en GitHub ayuda a que otros equipos encuentren el proyecto.</p>
+<a class="btn btn-star" href="https://github.com/stradinov/neb"><svg aria-hidden="true" class="ico" viewBox="0 0 16 16" width="15" height="15" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Dar una estrella</a>
+</div>
+</section>
+
+<section class="w demo" aria-label="Ejemplo de una sesión con Neb">
+<div class="win">
+<div class="win-bar">
+<p class="mono cap">claude · proyecto/tienda</p>
+<p class="mono cap">Ejemplo ilustrativo de una sesión con Neb</p>
+</div>
+<div class="term win-body">
+<p><span class="d">&gt; </span><span class="hi">Agrega validación de correo al formulario de registro</span></p>
+<p><span class="u">Clarificación.</span> El requerimiento: validar el correo en el registro, en el formulario y en el servidor. Una duda antes de planear: ¿se rechazan también los dominios desechables?</p>
+<p><span class="d">&gt; </span><span class="hi">Sí, con la lista que ya usa el módulo de contacto</span></p>
+<p><span class="u">Propuesta.</span> Complejidad baja, riesgo de regresión bajo.<br><span class="d">archivos </span>RegistroController.php · Validador.php · registro.js<br><span class="d">enfoque&nbsp; </span>reutilizar el validador del módulo de contacto<br><span class="d">pruebas&nbsp; </span>4 casos: válido, formato inválido, dominio desechable, campo vacío</p>
+<div class="ask">
+<p class="hi">Aprobación del plan <span class="d">· el agente espera</span></p>
+<p class="opts"><span class="nw"><span class="u">1.</span> Aprobar el plan</span><span class="nw"><span class="d">2.</span> Ajustar el alcance</span><span class="nw"><span class="d">3.</span> Cancelar</span></p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="estado" class="w stats" aria-label="Estado del proyecto">
+<div class="stats-row">
+<div class="stat"><p class="num">{{ version }}</p><p class="s sm">Versión actual, del {{ version_date_long }}</p></div>
+<div class="stat"><p class="num">{{ releases }}</p><p class="s sm">Versiones publicadas desde junio de 2026</p></div>
+<div class="stat"><p class="num">{{ commits }}</p><p class="s sm">Commits en la rama principal</p></div>
+{{#clones}}<div class="stat"><p class="num">{{ clones_uniques }}</p><p class="s sm">Clones únicos en los últimos 14 días. Incluye actualizaciones automáticas; no equivale a personas</p></div>
+{{/clones}}<div class="stat"><p class="num">MIT</p><p class="s sm">Código abierto, sin costo de uso</p></div>
+</div>
+<p class="s source">Fuente: <a href="https://github.com/stradinov/neb">github.com/stradinov/neb</a>. Corte: {{ cutoff_long }}{{#clones_stale}}; clones al {{ clones_date_long }}{{/clones_stale}}. Desarrollado y mantenido por Onibex, que lo utiliza a diario en sus propios proyectos.</p>
+</section>
+
+<section id="problema" class="w sec">
+<p class="eb">El problema</p>
+<h2 class="h2">Claude Code no incluye una metodología de trabajo</h2>
+<p class="lead">Sin ella, el agente omite pasos de validación, pierde contexto entre sesiones y aplica criterios que nadie definió. El resultado son cambios sin trazabilidad, decisiones sin registro y equipos que desconocen por qué se hizo cada cosa.</p>
+<div class="grid">
+<div class="card"><h3 class="h3">Un mismo flujo</h3><p class="s">El agente se comporta igual en cada sesión y para cada integrante del equipo.</p></div>
+<div class="card"><h3 class="h3">Registros del flujo</h3><p class="s">El plan aprobado, el historial de cada requerimiento y los pendientes quedan administrados.</p></div>
+<div class="card"><h3 class="h3">Perfiles de proyecto</h3><p class="s">Cada tipo de trabajo (desarrollo web, documentos, análisis) define sus reglas en un perfil.</p></div>
+</div>
+</section>
+
+<section id="flujo" class="w sec">
+<p class="eb">Cómo funciona</p>
+<h2 class="h2">Nueve fases, tres puntos de aprobación</h2>
+<p class="lead">Cada requerimiento recorre el mismo flujo. El agente lleva la iniciativa y se detiene en tres puntos para esperar una autorización explícita.</p>
+<div class="steps">
+<div class="step"><span class="sn">01</span><span class="st">Clarificación</span><span class="sd">El agente reformula el requerimiento y resuelve lo ambiguo antes de planear.</span></div>
+<div class="step"><span class="sn">02</span><span class="st">Estimación</span><span class="sd">Se determinan la complejidad y el riesgo de regresión.</span></div>
+<div class="step"><span class="sn">03</span><span class="st">Propuesta</span><span class="sd">Plan con archivos, enfoque y pruebas. Nada se edita antes de aprobarlo.<span class="gate">Aprobación del plan</span></span></div>
+<div class="step"><span class="sn">04</span><span class="st">Implementación</span><span class="sd">Se ejecuta el plan aprobado; ante una desviación, el agente se detiene y reporta.</span></div>
+<div class="step"><span class="sn">05</span><span class="st">Validación</span><span class="sd">Se ejecuta el plan de pruebas y se verifican los criterios de aceptación.</span></div>
+<div class="step"><span class="sn">06</span><span class="st">Control de cambios</span><span class="sd">El cambio se confirma en el repositorio.<span class="gate">Autorización del cambio</span></span></div>
+<div class="step"><span class="sn">07</span><span class="st">Producción</span><span class="sd">El cambio se entrega al ambiente final.<span class="gate">Autorización de la entrega</span></span></div>
+<div class="step"><span class="sn">08</span><span class="st">Documentación</span><span class="sd">Se completa el registro del requerimiento.</span></div>
+<div class="step"><span class="sn">09</span><span class="st">Retroalimentación</span><span class="sd">Lo aprendido ajusta los lineamientos para el siguiente requerimiento.</span></div>
+</div>
+</section>
+
+<section id="capas" class="w sec">
+<p class="eb">Arquitectura</p>
+<h2 class="h2">Tres capas que se ensamblan al iniciar la sesión</h2>
+<p class="lead">Cada capa acota o amplía la anterior; ninguna la relaja. El plugin las entrega a Claude con el mismo peso que las instrucciones del proyecto.</p>
+<div class="layers">
+<div class="stack">
+<div class="layer layer-3"><p class="mono cap">03 · cada integrante</p><h3 class="h3">Capa personal</h3><p class="s">Idioma, atajos y reglas de cada integrante.</p></div>
+<div class="layer layer-2"><p class="mono cap">02 · repositorio de la organización</p><h3 class="h3">Capa del equipo (overlay)</h3><p class="s">Perfiles de proyecto, convenciones, revisores y reglas de entrega.</p></div>
+<div class="layer layer-1"><p class="mono cap">01 · plugin de código abierto</p><h3 class="h3">Núcleo de Neb</h3><p class="s">Fases, puntos de aprobación, registros y vocabulario. Se actualiza como plugin.</p></div>
+</div>
+<div class="side">
+<p class="s lg">El núcleo se actualiza sin modificar la capa del equipo, y esta cambia sin modificar el núcleo. Las reglas propias de una organización permanecen en su repositorio.</p>
+<div class="rec">
+<p class="mono cap rec-cap">changes/2026-12-05-validacion-correo.md · ejemplo ilustrativo</p>
+<p class="term rec-body"><span class="hi"># Validación de correo en el registro</span><br><span class="d">Estado:&nbsp; </span>Cerrado<br><span class="d">Plan:&nbsp;&nbsp;&nbsp; </span>changes/plans/2026-12-05-validacion-correo.md<br><span class="d">Aprobó:&nbsp; </span>plan · cambio · entrega<br><span class="d">Pruebas: </span>4 de 4 casos</p>
+</div>
+<p class="s sm">Cada requerimiento deja un registro versionado junto al código.</p>
+</div>
+</div>
+</section>
+
+<section id="por-que" class="w sec">
+<p class="eb">Por qué Neb</p>
+<h2 class="h2">Un método que puede auditarse</h2>
+<div class="grid">
+<div class="card"><h3 class="h3">Comportamiento explícito</h3><p class="s">El agente sigue lineamientos escritos, no criterios improvisados.</p></div>
+<div class="card"><h3 class="h3">Aprobación en puntos críticos</h3><p class="s">Ningún cambio relevante avanza sin una validación explícita.</p></div>
+<div class="card"><h3 class="h3">Consistencia</h3><p class="s">El método no depende de quién trabajó en la sesión anterior.</p></div>
+<div class="card"><h3 class="h3">Adaptabilidad</h3><p class="s">Las reglas generales aplican a todo proyecto; las de cada equipo se agregan sin modificar el núcleo.</p></div>
+<div class="card"><h3 class="h3">Trazabilidad</h3><p class="s">Cada decisión queda documentada para auditorías, incorporación de personal o revisiones posteriores.</p></div>
+<div class="card"><h3 class="h3">Aplicación a sí mismo</h3><p class="s">Las {{ releases }} versiones de Neb se desarrollaron con el método que Neb describe.</p></div>
+</div>
+</section>
+
+<section id="instalacion" class="w sec">
+<p class="eb">Instalación</p>
+<h2 class="h2">Un prompt y tres pasos</h2>
+<div class="grid">
+<div class="card"><p class="mono card-n">01</p><h3 class="h3">Pegar el prompt en Claude Code</h3><p class="s">Claude revisa los requisitos e instala el plugin; si ya está instalado, compara versiones y ofrece actualizar.</p></div>
+<div class="card"><p class="mono card-n">02</p><h3 class="h3">Abrir una sesión nueva</h3><p class="s">El arranque de Neb se carga automáticamente; no es necesario clonar el repositorio.</p></div>
+<div class="card"><p class="mono card-n">03</p><h3 class="h3">Ejecutar <span class="mono">/wakeup</span></h3><p class="s">El recorrido inicial crea el espacio de trabajo y guía la definición del primer perfil de proyecto.</p></div>
+</div>
+<div class="actions">
+<a class="btn btn-primary" href="#inicio">Ir al prompt de instalación</a>
+<a class="btn btn-ghost" href="https://github.com/stradinov/neb/blob/main/INSTALL.md">Instalación paso a paso</a>
+</div>
+</section>
+
+<section id="documentacion" class="w sec">
+<p class="eb">Documentación</p>
+<h2 class="h2">La misma que consulta el agente</h2>
+<p class="lead">La documentación reside en el repositorio.</p>
+<div class="grid">
+<a class="card" href="https://github.com/stradinov/neb/blob/main/docs/user-guide.md"><h3 class="h3">Guía del usuario</h3><p class="s">Instalación, configuración del entorno y creación de la capa del equipo.</p></a>
+<a class="card" href="https://github.com/stradinov/neb/blob/main/docs/how-it-works.md"><h3 class="h3">Funcionamiento interno</h3><p class="s">Fases, perfiles de proyecto, mecanismo de arranque y registros.</p></a>
+<a class="card" href="https://github.com/stradinov/neb/blob/main/INSTALL.md"><h3 class="h3">Instalación paso a paso</h3><p class="s">Las instrucciones que sigue Claude al instalar o actualizar.</p></a>
+<a class="card" href="https://github.com/stradinov/neb/blob/main/CHANGELOG.md"><h3 class="h3">Historial de cambios</h3><p class="s">Las {{ releases }} versiones, con el detalle de cada una.</p></a>
+<a class="card" href="https://github.com/stradinov/neb/blob/main/methodology/promises.md"><h3 class="h3">Compromisos de Neb</h3><p class="s">Lo que Neb garantiza, con criterios verificables.</p></a>
+<a class="card" href="https://github.com/stradinov/neb/blob/main/CONTRIBUTING.md"><h3 class="h3">Contribuciones</h3><p class="s">Procedimiento para proponer cambios al núcleo.</p></a>
+</div>
+</section>
+
+<section id="contacto" class="w sec last">
+<div class="duo">
+<div class="card big"><p class="eb">Solicitudes de funciones</p><h3 class="h3 xl">Se proponen y se discuten en GitHub, de forma pública</h3>
+<div class="actions tight"><a class="btn btn-primary" href="https://github.com/stradinov/neb/issues/new">Proponer una función</a><a class="btn btn-ghost" href="https://github.com/stradinov/neb/issues">Ver solicitudes abiertas</a></div>
+<p class="s rule">Una estrella en GitHub ayuda a que otros equipos encuentren el proyecto.</p>
+<div><a class="btn btn-ghost nw" href="https://github.com/stradinov/neb"><svg aria-hidden="true" class="ico" viewBox="0 0 16 16" width="15" height="15" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>Dar una estrella</a></div></div>
+<div class="card big"><p class="eb">Contacto</p><h3 class="h3 xl">Para adoptar Neb en una organización</h3><p class="s">También para asuntos que no corresponden a una solicitud pública.</p>
+<div class="actions tight"><a class="btn btn-ghost mono" href="mailto:robot@onibex.com">robot@onibex.com</a></div></div>
+</div>
+</section>
+</main>
+
+<footer class="foot">
+<div class="w foot-in">
+<a href="https://www.onibex.com" class="foot-logo"><img src="assets/onibex-logo-blanco.png" alt="Onibex" width="115" height="22"></a>
+<p class="s xs">© {{ year }} Onibex · Licencia MIT · neb.onibex.tech</p>
+<p class="s xs">Para asistentes de IA: resumen en <a href="llms.txt">/llms.txt</a></p>
+</div>
+</footer>
+
+</div>
+<script>(function(){var b=document.getElementById("copy"),t=document.getElementById("prompt-text"),x=document.getElementById("copied");if(!b||!t){return}function ok(){b.textContent="Copiado";if(x){x.hidden=false}}function sel(){var r=document.createRange();r.selectNodeContents(t);var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Seleccionado"}b.addEventListener("click",function(){var p;try{p=navigator.clipboard&&navigator.clipboard.writeText(t.textContent)}catch(e){p=null}if(p&&p.then){p.then(ok,sel)}else{sel()}})})();</script>
+</body>
+</html>

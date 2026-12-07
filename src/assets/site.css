@@ -1,0 +1,125 @@
+/* Sitio de Neb. Diseño «técnico oscuro». Sin estilos en línea: la política de contenido solo admite esta hoja. */
+
+@font-face{font-family:"Geist";src:url(fonts/geist-latin.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(fonts/geist-mono-latin.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+/* Base */
+body{margin:0;font-family:"Geist",Arial,sans-serif;color:#c5d2e6;background:#001434}
+h1,h2,h3,p{margin:0}
+a:focus-visible,button:focus-visible{outline:2px solid #7ad7ff;outline-offset:3px}
+.page{background:#001434;background-image:radial-gradient(900px 480px at 50% -80px,#0a3478 0%,rgba(10,52,120,0) 70%);background-repeat:no-repeat}
+.w{max-width:1120px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.sec{display:flex;flex-direction:column;gap:18px;padding-top:96px}
+.sec.last{padding-bottom:96px}
+
+/* Texto */
+.eb{font-family:"Geist Mono",monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#4ec3ff}
+.h1{font-weight:600;font-size:clamp(40px,6vw,72px);line-height:1.04;letter-spacing:-.03em;color:#ffffff;max-width:900px}
+.h2{font-weight:600;font-size:40px;line-height:1.12;letter-spacing:-.02em;color:#ffffff;max-width:760px}
+.h3{font-weight:600;font-size:18px;line-height:1.3;color:#ffffff}
+.h3.xl{font-size:24px}
+.lead{font-size:19px;line-height:1.6;color:#c5d2e6;max-width:720px}
+.lead.narrow{max-width:700px}
+.s{font-size:15.5px;line-height:1.6;color:#a9bbd6}
+.s.lg{font-size:16.5px}
+.s.sm{font-size:14.5px}
+.s.xs{font-size:13.5px}
+.s a{color:#7ad7ff}
+.s a:hover{color:#cdeaff}
+.mono{font-family:"Geist Mono",monospace}
+.num{font-family:"Geist Mono",monospace;font-weight:500;font-size:38px;line-height:1;color:#ffffff}
+.term{font-family:"Geist Mono",monospace;font-size:14px;line-height:1.75;color:#c5d2e6}
+.u{color:#7ad7ff}
+.d{color:#6f8fc7}
+.hi{color:#ffffff}
+.nw{white-space:nowrap}
+
+/* Encabezado */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:18px;padding-bottom:18px}
+.brand{font-weight:700;font-size:20px;letter-spacing:.02em;color:#ffffff;text-decoration:none;padding:10px 0}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;font-size:14.5px;font-weight:500}
+.nl{color:#c5d2e6;text-decoration:none;padding:13px 0}
+.nl:hover{color:#ffffff}
+.nav-star{color:#ffffff;text-decoration:none;border:1px solid #2a5aa8;border-radius:8px;padding:12px 16px;white-space:nowrap}
+.nav-star:hover{border-color:#4ec3ff}
+.star-n{margin-left:8px;padding-left:10px;border-left:1px solid #2a5aa8;font-family:"Geist Mono",monospace;font-size:13.5px;color:#cdeaff}
+.ico{vertical-align:-2px;margin-right:8px}
+@media (max-width:640px){.nl{display:none}}
+
+/* Portada */
+.hero{display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center;padding-top:72px}
+.pill{font-size:13px;color:#cdeaff;text-decoration:none;background:#061f47;border:1px solid #2a5aa8;border-radius:999px;padding:13px 18px}
+.pill:hover{border-color:#4ec3ff}
+.prompt{display:flex;flex-wrap:wrap;align-items:center;gap:12px;width:100%;max-width:820px;text-align:left;background:#020d24;border:1px solid #2a5aa8;border-radius:12px;padding:14px 14px 14px 20px;box-sizing:border-box}
+.prompt-text{flex:1 1 360px;min-width:0;font-size:14px;line-height:1.6;color:#ffffff;overflow-wrap:anywhere}
+.copy{font-family:"Geist",sans-serif;font-size:15px;font-weight:600;color:#001434;background:#4ec3ff;border:0;border-radius:8px;padding:13px 22px;cursor:pointer;min-width:108px}
+.copy:hover{background:#7ad7ff}
+.copied{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 18px;width:100%;max-width:820px;background:#061f47;border:1px solid #2a5aa8;border-radius:12px;padding:14px 18px;box-sizing:border-box}
+.copied[hidden]{display:none}
+.copied-text{flex:1 1 320px;font-size:15px;line-height:1.55;color:#ffffff;text-align:left}
+
+/* Botones */
+.btn{display:inline-block;font-size:15.5px;font-weight:600;text-decoration:none;border-radius:8px;padding:13px 22px}
+.btn-primary{background:#4ec3ff;color:#001434}
+.btn-primary:hover{background:#7ad7ff}
+.btn-ghost{color:#ffffff;border:1px solid #2a5aa8;padding:12px 21px}
+.btn-ghost:hover{border-color:#4ec3ff}
+.btn-star{color:#ffffff;border:1px solid #4ec3ff;padding:12px 20px;white-space:nowrap}
+.btn-star:hover{background:#0a3478}
+.actions{display:flex;flex-wrap:wrap;gap:12px;padding-top:8px}
+.actions.tight{padding-top:6px}
+
+/* Sesión de ejemplo */
+.demo{padding-top:56px}
+.win{max-width:920px;margin:0 auto;background:#020d24;border:1px solid #17386e;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.win-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;padding:12px 20px;border-bottom:1px solid #17386e}
+.cap{font-size:12.5px;color:#8fa6c9}
+.win-body{display:flex;flex-direction:column;gap:14px;padding:24px 26px 28px}
+.ask{border:1px solid #2a5aa8;border-radius:8px;padding:14px 18px;display:flex;flex-direction:column;gap:4px}
+.opts{display:flex;flex-wrap:wrap;gap:0 22px}
+
+/* Cifras */
+.stats{padding-top:72px}
+.stats-row{display:flex;flex-wrap:wrap;gap:28px 24px;border-top:1px solid #17386e;border-bottom:1px solid #17386e;padding:34px 0}
+.stat{flex:1 1 170px;display:flex;flex-direction:column;gap:10px}
+.source{font-size:14px;padding-top:14px}
+
+/* Tarjetas */
+.grid{display:flex;flex-wrap:wrap;gap:16px;padding-top:14px}
+.card{flex:1 1 300px;display:flex;flex-direction:column;gap:8px;background:#061f47;border:1px solid #17386e;border-radius:12px;padding:24px;box-sizing:border-box}
+.card.big{flex:1 1 420px;padding:32px;gap:14px}
+a.card{text-decoration:none}
+a.card:hover{border-color:#2a5aa8}
+.card-n{font-size:13px;color:#4ec3ff}
+.duo{display:flex;flex-wrap:wrap;gap:16px}
+.rule{border-top:1px solid #17386e;padding-top:16px;margin-top:6px}
+
+/* Fases */
+.steps{display:flex;flex-direction:column;padding-top:14px;border-bottom:1px solid #17386e}
+.step{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;padding:15px 0;border-top:1px solid #17386e}
+.sn{flex:0 0 34px;font-family:"Geist Mono",monospace;font-size:14px;color:#6f8fc7}
+.st{flex:0 0 200px;font-weight:600;font-size:16.5px;color:#ffffff}
+.sd{flex:1 1 320px;font-size:15.5px;line-height:1.55;color:#a9bbd6}
+.gate{display:inline-block;font-family:"Geist Mono",monospace;font-size:12.5px;color:#001434;background:#4ec3ff;border-radius:4px;padding:3px 8px;margin-left:8px;white-space:nowrap}
+
+/* Capas */
+.layers{display:flex;flex-wrap:wrap;gap:28px 40px;align-items:flex-start;padding-top:14px}
+.stack{flex:1 1 420px;display:flex;flex-direction:column;gap:10px}
+.layer{border-radius:12px;padding:20px 24px;display:flex;flex-direction:column;gap:6px}
+.layer-3{border:1px dashed #6f8fc7;margin:0 56px}
+.layer-3 .cap{color:#8fa6c9}
+.layer-2{border:1px solid #4ec3ff;background:#061f47;margin:0 28px}
+.layer-2 .cap{color:#7ad7ff}
+.layer-1{background:#0a3478;border:1px solid #2a5aa8}
+.layer-1 .cap{color:#cdeaff}
+.layer-1 .s{color:#d6e0ee}
+.side{flex:1 1 360px;display:flex;flex-direction:column;gap:16px}
+.rec{background:#020d24;border:1px solid #17386e;border-radius:12px;overflow:hidden}
+.rec-cap{padding:11px 18px;border-bottom:1px solid #17386e}
+.rec-body{font-size:13.5px;padding:16px 18px 18px}
+
+/* Pie */
+.foot{border-top:1px solid #17386e;background:#020d24}
+.foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 32px;padding-top:28px;padding-bottom:32px}
+.foot-logo{display:block;padding:11px 0}
+.foot-logo img{height:22px;width:auto;display:block}
