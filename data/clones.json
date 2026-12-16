@@ -83,6 +83,14 @@
     "2026-12-13": {
       "count": 10,
       "uniques": 2
+    },
+    "2026-12-14": {
+      "count": 9,
+      "uniques": 5
+    },
+    "2026-12-15": {
+      "count": 59,
+      "uniques": 3
     }
   },
   "repo": "stradinov/neb",
@@ -116,8 +124,8 @@
       "uniques": 74
     },
     "2026-12-15": {
-      "count": 374,
-      "uniques": 71
+      "count": 401,
+      "uniques": 75
     }
   }
 }
