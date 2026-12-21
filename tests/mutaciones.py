@@ -27,7 +27,6 @@ MUTACIONES = [
      "return ctx[key] if raw_name else escape(ctx[key])", "return ctx[key]"),
     ("JSON-LD sin proteger", "build.py",
      'return text.replace("<", chr(92) + "u003c")', "return text"),
-    ("umbral de estrellas", "build.py", "STAR_THRESHOLD = 50", "STAR_THRESHOLD = 49"),
     ("marcador mal escrito sin detectar", "build.py",
      'if "{{" in MARKER_RE.sub("", text):', "if False:"),
     ("marcador de sección apagada sin validar", "build.py",

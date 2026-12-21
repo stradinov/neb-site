@@ -109,18 +109,13 @@ class TestPagina(BuildCase):
 
 
 class TestEstrellas(BuildCase):
-    def test_con_49_no_hay_numero(self):
-        page = self.build(stats(stars=49))
-        self.assertNotIn("star-n", page)
-        self.assertEqual(page.count("Estrella en GitHub"), 1)
+    def test_el_encabezado_no_lleva_boton_de_estrella(self):
+        page = self.build()
+        encabezado = page[page.index("<header"):page.index("</header>")]
+        self.assertNotIn("github.com", encabezado)
+        self.assertNotIn("strella", encabezado)
+        self.assertNotIn("Estrella en GitHub", page)
         self.assertEqual(page.count("Dar una estrella"), 2)
-
-    def test_con_50_si(self):
-        page = self.build(stats(stars=50))
-        self.assertIn('<span class="star-n" aria-label="50 estrellas">50</span>', page)
-
-    def test_miles_con_separador(self):
-        self.assertIn(">1,234</span>", self.build(stats(stars=1234)))
 
 
 class TestClones(BuildCase):
@@ -167,7 +162,7 @@ class TestDatosHostiles(BuildCase):
             self.assert_falla(stats(version=version))
 
     def test_cifras_hostiles(self):
-        for campo in ("releases", "commits", "stars"):
+        for campo in ("releases", "commits"):
             for valor in ("12", 1.5, -1, True, None, 10**9, "<b>1</b>"):
                 self.assert_falla(stats(**{campo: valor}))
         self.assert_falla(stats(releases=0))
@@ -317,7 +312,7 @@ class TestCifrasDeLaApi(unittest.TestCase):
     """fetch_stats con una API simulada."""
 
     def fake(self, link='<https://api.github.com/repositories/1/commits?sha=main&per_page=1&page=226>; rel="last"',
-             version=b"8.12.0\n", names=None, stamp="2026-12-07T07:52:32Z", stars=3):
+             version=b"8.12.0\n", names=None, stamp="2026-12-07T07:52:32Z"):
         names = names if names is not None else ["1.0.0.md", "8.12.0.md", "README.md", "8.x.md"]
 
         def get(path, accept="application/vnd.github+json"):
@@ -330,14 +325,14 @@ class TestCifrasDeLaApi(unittest.TestCase):
                 return json.dumps([{"name": n} for n in names]).encode(), {}
             if "commits?sha=main&per_page=1" in path:
                 return b"[{}]", ({"Link": link} if link else {})
-            return json.dumps({"stargazers_count": stars}).encode(), {}
+            self.fail(f"petición inesperada a la API: {path}")
         return get
 
     def test_cifras(self):
         now = datetime(2026, 12, 8, 3, 0, tzinfo=build.timezone.utc)
         got = build.fetch_stats(self.fake(), now)
         self.assertEqual(got, {"version": "8.12.0", "version_date": "2026-12-07", "releases": 2,
-                               "commits": 226, "stars": 3, "cutoff": "2026-12-07"})
+                               "commits": 226, "cutoff": "2026-12-07"})
         build.validate_stats(got)
 
     def test_fecha_de_version_en_hora_del_centro_de_mexico(self):

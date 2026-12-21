@@ -25,7 +25,6 @@ API = "https://api.github.com"
 BASE_URL = "https://neb.onibex.tech/"
 # Centro de México, sin horario de verano desde 2022: las fechas de la página van en esta hora.
 TZ = timezone(timedelta(hours=-6))
-STAR_THRESHOLD = 50
 MAX_COUNT = 10_000_000
 DIST_MARK = ".neb-site-dist"
 FIRST_RELEASE = date(2026, 6, 2)  # Neb 1.0.0
@@ -101,9 +100,6 @@ def fetch_stats(get=_get, now: datetime | None = None) -> dict:
         body, headers = get(f"/repos/{REPO}/commits?sha=main&per_page=1")
         last = LAST_PAGE_RE.search(headers.get("Link") or "")
         commits = int(last.group(1)) if last else len(json.loads(body))
-
-        body, _ = get(f"/repos/{REPO}")
-        stars = json.loads(body)["stargazers_count"]
     except BuildError:
         raise
     except (ValueError, KeyError, IndexError, TypeError, AttributeError, OverflowError):
@@ -113,7 +109,6 @@ def fetch_stats(get=_get, now: datetime | None = None) -> dict:
         "version_date": version_date.isoformat(),
         "releases": releases,
         "commits": commits,
-        "stars": stars,
         "cutoff": now.astimezone(TZ).date().isoformat(),
     }
 
@@ -150,7 +145,6 @@ def validate_stats(stats) -> dict:
         "version_date": version_date,
         "releases": _count(stats.get("releases"), "releases", 1),
         "commits": _count(stats.get("commits"), "commits", 1),
-        "stars": _count(stats.get("stars"), "stars"),
         "cutoff": cutoff,
     }
 
@@ -198,7 +192,6 @@ def make_context(stats: dict, clones: dict | None, base_url: str, noindex: bool)
         "version_date_long": _long(stats["version_date"]),
         "releases": _n(stats["releases"]),
         "commits": _n(stats["commits"]),
-        "stars": _n(stats["stars"]) if stats["stars"] >= STAR_THRESHOLD else "",
         "cutoff_long": _long(stats["cutoff"]),
         "year": str(stats["cutoff"].year),
         "canonical": base_url,
