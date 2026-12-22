@@ -129,7 +129,7 @@ class TestArchivo(unittest.TestCase):
 
     def test_build_lee_lo_que_collect_escribe(self):
         self.run_main("--input", str(FIXTURES / "traffic.json"))
-        self.assertEqual(build.load_clones(self.data), {"date": HOY, "uniques": 77})
+        self.assertEqual(build.load_clones(self.data), {"date": HOY, "since": date(2026, 11, 29), "total": 35})
 
     def test_el_ejemplo_de_clones_tiene_el_formato_de_collect(self):
         store = collect.load_store(FIXTURES / "clones.json")
@@ -161,7 +161,7 @@ class TestArchivo(unittest.TestCase):
         self.assertIn("401", err)
         self.assertNotIn(TOKEN, out + err)
         self.assertEqual(self.data.read_bytes(), before)
-        self.assertEqual(build.load_clones(self.data), {"date": HOY, "uniques": 77})
+        self.assertEqual(build.load_clones(self.data), {"date": HOY, "since": date(2026, 11, 29), "total": 35})
 
     def test_la_respuesta_cruda_no_se_imprime(self):
         class Respuesta(io.BytesIO):

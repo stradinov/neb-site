@@ -66,8 +66,13 @@ MUTACIONES = [
      'raise CollectError(f"{path.name} no se pudo leer; no se sobrescribe") from None',
      'return {"repo": REPO, "days": {}, "snapshots": {}}'),
     ("clones sin validar al construir", "build.py",
-     'return {"date": _date(latest, "snapshots"), "uniques": _count(entry.get("uniques"), "uniques")}',
-     'return {"date": _date(latest, "snapshots"), "uniques": entry.get("uniques")}'),
+     'total += _count(entry.get("count"), "days")', 'total += entry.get("count")'),
+    ("acumulado que se queda con un solo día", "build.py",
+     'total += _count(entry.get("count"), "days")', 'total = _count(entry.get("count"), "days")'),
+    ("acumulado sin tope", "build.py",
+     '"total": _count(total, "days")}', '"total": total}'),
+    ("fecha de inicio que no es el primer día", "build.py",
+     '"since": _date(min(days), "days")', '"since": _date(max(days), "days")'),
 ]
 
 

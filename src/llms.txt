@@ -17,7 +17,7 @@ Cifras generadas automáticamente a partir del repositorio público. Corte: {{ c
 - Versión actual: {{ version }}, del {{ version_date_long }}
 - Versiones publicadas desde junio de 2026: {{ releases }}
 - Commits en la rama principal: {{ commits }}
-{{#clones}}- Clones únicos en los 14 días previos al {{ clones_date_long }}: {{ clones_uniques }}. Incluye actualizaciones automáticas; no equivale a personas
+{{#clones}}- Total de descargas y actualizaciones (clones del repositorio) del {{ clones_since_long }} al {{ clones_date_long }}: {{ clones_total }}. No equivale a personas
 {{/clones}}- Licencia: MIT, sin costo de uso
 - Fuente de las cifras: https://github.com/stradinov/neb
 

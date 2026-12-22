@@ -15,7 +15,7 @@ Una sola página estática en español. La genera `build.py` con Python de la bi
 | `data/clones.json` | Historial diario de clones. GitHub solo conserva 14 días; esta es la única copia |
 | `.github/workflows/publish.yml` | Cada día, y en cada `push` a `main`: colecta, confirma los datos, construye y publica |
 
-Las cifras de la página (versión, fecha, versiones publicadas, commits) se consultan en cada construcción y no se guardan. Los clones salen de la última colecta, y la página muestra la fecha de ese dato cuando no coincide con la fecha de corte.
+Las cifras de la página (versión, fecha, versiones publicadas, commits) se consultan en cada construcción y no se guardan. El total de descargas y actualizaciones es la suma de los clones diarios del historial, desde su primer día; la página muestra la fecha de la última colecta cuando no coincide con la fecha de corte.
 
 La página no hace peticiones a otros hosts al cargar: sin analítica, sin fuentes externas, sin widgets.
 

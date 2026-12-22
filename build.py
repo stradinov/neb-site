@@ -150,25 +150,32 @@ def validate_stats(stats) -> dict:
 
 
 def load_clones(path: Path) -> dict | None:
-    """Última foto de 14 días guardada por collect.py, o None si todavía no hay colecta."""
+    """Acumulado del historial diario guardado por collect.py, o None si todavía no hay colecta.
+
+    «total» suma los clones de todos los días del historial, «since» es su primer día
+    y «date», el día de la última colecta.
+    """
     if not path.exists():
         return None
     try:
         store = json.loads(path.read_text(encoding="utf-8"))
-        snapshots = store["snapshots"]
-        if not isinstance(snapshots, dict):
+        days, snapshots = store["days"], store["snapshots"]
+        if not isinstance(days, dict) or not isinstance(snapshots, dict):
             raise TypeError
     except (ValueError, KeyError, TypeError):
         raise BuildError(f"{path.name} no tiene el formato esperado") from None
-    if not snapshots:
+    if not days or not snapshots:
         return None
     for key in snapshots:
         _date(key, "snapshots")
-    latest = max(snapshots)
-    entry = snapshots[latest]
-    if not isinstance(entry, dict):
-        raise BuildError(f"{path.name} no tiene el formato esperado")
-    return {"date": _date(latest, "snapshots"), "uniques": _count(entry.get("uniques"), "uniques")}
+    total = 0
+    for key, entry in days.items():
+        _date(key, "days")
+        if not isinstance(entry, dict):
+            raise BuildError(f"{path.name} no tiene el formato esperado")
+        total += _count(entry.get("count"), "days")
+    return {"date": _date(max(snapshots), "snapshots"), "since": _date(min(days), "days"),
+            "total": _count(total, "days")}
 
 
 # ---------------------------------------------------------------- plantilla
@@ -197,13 +204,15 @@ def make_context(stats: dict, clones: dict | None, base_url: str, noindex: bool)
         "canonical": base_url,
         "noindex": "1" if noindex else "",
         "clones": "",
-        "clones_uniques": "",
+        "clones_total": "",
+        "clones_since_long": "",
         "clones_date_long": "",
         "clones_stale": "",
     }
     if clones:
         ctx["clones"] = "1"
-        ctx["clones_uniques"] = _n(clones["uniques"])
+        ctx["clones_total"] = _n(clones["total"])
+        ctx["clones_since_long"] = _long(clones["since"])
         ctx["clones_date_long"] = _long(clones["date"])
         ctx["clones_stale"] = "1" if clones["date"] < stats["cutoff"] else ""
     return ctx
@@ -339,7 +348,8 @@ def main(argv: list[str] | None = None) -> int:
         except BuildError:
             pass
         return 1
-    clones_text = f"{ctx['clones_uniques']} clones únicos al {ctx['clones_date_long']}" if ctx["clones"] else "clones sin dato"
+    clones_text = (f"{ctx['clones_total']} descargas desde el {ctx['clones_since_long']} (al {ctx['clones_date_long']})"
+                   if ctx["clones"] else "descargas sin dato")
     print(f"construcción: Neb {ctx['version']} ({ctx['version_date_long']}) · {ctx['releases']} versiones · "
           f"{ctx['commits']} commits · {clones_text} · corte {ctx['cutoff_long']} · salida: {args.out}")
     return 0

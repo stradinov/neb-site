@@ -74,10 +74,10 @@
 <div class="stat"><p class="num">{{ version }}</p><p class="s sm">Versión actual, del {{ version_date_long }}</p></div>
 <div class="stat"><p class="num">{{ releases }}</p><p class="s sm">Versiones publicadas desde junio de 2026</p></div>
 <div class="stat"><p class="num">{{ commits }}</p><p class="s sm">Commits en la rama principal</p></div>
-{{#clones}}<div class="stat"><p class="num">{{ clones_uniques }}</p><p class="s sm">Clones únicos en los últimos 14 días. Incluye actualizaciones automáticas; no equivale a personas</p></div>
+{{#clones}}<div class="stat"><p class="num">{{ clones_total }}</p><p class="s sm">Total de descargas y actualizaciones desde el {{ clones_since_long }}. No equivale a personas</p></div>
 {{/clones}}<div class="stat"><p class="num">MIT</p><p class="s sm">Código abierto, sin costo de uso</p></div>
 </div>
-<p class="s source">Fuente: <a href="https://github.com/stradinov/neb">github.com/stradinov/neb</a>. Corte: {{ cutoff_long }}{{#clones_stale}}; clones al {{ clones_date_long }}{{/clones_stale}}. Desarrollado y mantenido por Onibex, que lo utiliza a diario en sus propios proyectos.</p>
+<p class="s source">Fuente: <a href="https://github.com/stradinov/neb">github.com/stradinov/neb</a>. Corte: {{ cutoff_long }}{{#clones_stale}}; descargas al {{ clones_date_long }}{{/clones_stale}}. Desarrollado y mantenido por Onibex, que lo utiliza a diario en sus propios proyectos.</p>
 </section>
 
 <section id="que-es" class="w sec">

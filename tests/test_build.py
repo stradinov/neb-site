@@ -47,7 +47,8 @@ class TestPagina(BuildCase):
                          "Versión actual, del 30 de noviembre de 2026",
                          '<p class="num">321</p>',
                          '<p class="num">1,654</p>',
-                         '<p class="num">77</p>',
+                         '<p class="num">15</p>',
+                         "Total de descargas y actualizaciones desde el 30 de noviembre de 2026. No equivale a personas",
                          "Corte: 1 de diciembre de 2026.",
                          "Las 321 versiones de Neb",
                          "Las 321 versiones, con el detalle",
@@ -86,7 +87,7 @@ class TestPagina(BuildCase):
         for esperado in ("Versión actual: 9.9.9, del 30 de noviembre de 2026",
                          "desde junio de 2026: 321",
                          "Commits en la rama principal: 1,654",
-                         "previos al 1 de diciembre de 2026: 77",
+                         "al 1 de diciembre de 2026: 15. No equivale a personas",
                          "Corte: 1 de diciembre de 2026.",
                          "robot@onibex.com"):
             self.assertIn(esperado, llms)
@@ -132,28 +133,63 @@ class TestEstrellas(BuildCase):
 class TestClones(BuildCase):
     def test_sin_colecta_no_hay_cifra_de_clones(self):
         page = self.build(clones=None)
-        self.assertNotIn("Clones únicos", page)
-        self.assertNotIn("clones al", page)
-        self.assertNotIn("Clones únicos", (self.out / "llms.txt").read_text(encoding="utf-8"))
+        self.assertNotIn("Total de descargas", page)
+        self.assertNotIn("descargas al", page)
+        self.assertNotIn("Total de descargas", (self.out / "llms.txt").read_text(encoding="utf-8"))
+
+    def test_la_cifra_es_el_acumulado_del_historial(self):
+        self.assertEqual(build.load_clones(FIXTURES / "clones.json"),
+                         {"date": build.date(2026, 12, 1), "since": build.date(2026, 11, 30), "total": 15})
+        page = self.build()
+        for ausente in ("Clones únicos", "últimos 14 días", '<p class="num">77</p>', '<p class="num">201</p>'):
+            self.assertNotIn(ausente, page)
+        llms = (self.out / "llms.txt").read_text(encoding="utf-8")
+        self.assertIn("- Total de descargas y actualizaciones (clones del repositorio) del 30 de noviembre de 2026 "
+                      "al 1 de diciembre de 2026: 15. No equivale a personas", llms)
+        self.assertNotIn("Clones únicos", llms)
+
+    def test_el_acumulado_suma_los_dias_que_ya_salieron_de_la_ventana(self):
+        dias = {f"2026-{mes:02d}-{dia:02d}": {"count": 100, "uniques": 1}
+                for mes in (10, 11) for dia in range(1, 31)}
+        path = Path(self._tmp.name) / "clones.json"
+        path.write_text(json.dumps({"days": dias, "snapshots": {"2026-12-01": {"count": 5, "uniques": 1}}}),
+                        encoding="utf-8")
+        clones = build.load_clones(path)
+        self.assertEqual(clones, {"date": build.date(2026, 12, 1), "since": build.date(2026, 10, 1), "total": 6000})
+        page = self.build(clones=clones)
+        self.assertIn('<p class="num">6,000</p>', page)
+        self.assertIn("desde el 1 de octubre de 2026", page)
+
+    def test_historial_sin_dias_no_muestra_cifra(self):
+        path = Path(self._tmp.name) / "clones.json"
+        path.write_text('{"days": {}, "snapshots": {"2026-12-01": {"count": 0, "uniques": 0}}}', encoding="utf-8")
+        self.assertIsNone(build.load_clones(path))
 
     def test_colecta_atrasada_muestra_su_fecha(self):
         page = self.build(stats(cutoff="2026-12-05"))
-        self.assertIn("Corte: 5 de diciembre de 2026; clones al 1 de diciembre de 2026.", page)
+        self.assertIn("Corte: 5 de diciembre de 2026; descargas al 1 de diciembre de 2026.", page)
 
     def test_colecta_al_dia_no_repite_fecha(self):
-        self.assertNotIn("clones al", self.build())
+        self.assertNotIn("descargas al", self.build())
 
     def test_colecta_posterior_al_corte_no_muestra_fecha_futura(self):
         page = self.build(stats(cutoff="2026-11-30"))
         self.assertIn("Corte: 30 de noviembre de 2026.", page)
-        self.assertNotIn("clones al", page)
+        self.assertNotIn("descargas al", page)
 
     def test_archivo_inexistente(self):
         self.assertIsNone(build.load_clones(self.out / "no-existe.json"))
 
     def test_archivo_danado_detiene(self):
-        for texto in ("{", "[]", '{"snapshots": []}', '{"snapshots": {"2026-12-01": {"uniques": "77"}}}',
-                      '{"snapshots": {"ayer": {"uniques": 7}}}', '{"snapshots": {"2026-12-01": {"uniques": true}}}'):
+        foto = '"snapshots": {"2026-12-01": {"count": 1, "uniques": 1}}'
+        for texto in ("{", "[]", '{"snapshots": []}', "{" + foto + "}", '{"days": [], ' + foto + "}",
+                      '{"days": {"2026-12-01": {"count": "77"}}, ' + foto + "}",
+                      '{"days": {"2026-12-01": {"count": true}}, ' + foto + "}",
+                      '{"days": {"2026-12-01": {"uniques": 7}}, ' + foto + "}",
+                      '{"days": {"2026-12-01": 7}, ' + foto + "}",
+                      '{"days": {"ayer": {"count": 7}}, ' + foto + "}",
+                      '{"days": {"2026-12-01": {"count": 7}}, "snapshots": {"ayer": {"count": 7}}}',
+                      '{"days": {"2026-11-30": {"count": 9000000}, "2026-12-01": {"count": 9000000}}, ' + foto + "}"):
             path = Path(self._tmp.name) / "clones.json"
             path.write_text(texto, encoding="utf-8")
             with self.assertRaises(build.BuildError, msg=texto):
