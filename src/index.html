@@ -6,12 +6,12 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neb — Metodología de trabajo para Claude Code</title>
-<meta name="description" content="Neb establece fases, puntos de aprobación y registros trazables para el desarrollo asistido por IA con Claude Code. Código abierto, licencia MIT.">
+<meta name="description" content="Neb es un plugin de código abierto para Claude Code: los agentes de IA trabajan con la metodología del equipo, con fases, puntos de aprobación y registros trazables.">
 {{#noindex}}<meta name="robots" content="noindex">
 {{/noindex}}<link rel="canonical" href="{{ canonical }}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Neb — Metodología de trabajo para Claude Code">
-<meta property="og:description" content="Fases, puntos de aprobación y registros trazables para el desarrollo asistido por IA.">
+<meta property="og:description" content="Plugin para Claude Code: los agentes de IA trabajan con la metodología del equipo, con fases, puntos de aprobación y registros trazables.">
 <meta property="og:url" content="{{ canonical }}">
 <meta property="og:locale" content="es_MX">
 <meta name="theme-color" content="#001434">
@@ -26,6 +26,7 @@
 <header class="w top">
 <a href="#inicio" class="brand">Neb</a>
 <nav aria-label="Principal" class="nav">
+<a href="#que-es" class="nl">Qué es</a>
 <a href="#flujo" class="nl">Flujo</a>
 <a href="#capas" class="nl">Capas</a>
 <a href="#instalacion" class="nl">Instalación</a>
@@ -37,7 +38,7 @@
 <section id="inicio" class="w hero">
 <a href="https://github.com/stradinov/neb/blob/main/CHANGELOG.md" class="mono pill">v{{ version }} · {{ version_date_short }} · licencia MIT</a>
 <h1 class="h1">Metodología de trabajo para Claude Code</h1>
-<p class="lead narrow">Neb establece fases, puntos de aprobación y registros trazables para el desarrollo asistido por IA. El agente sigue un método explícito y las decisiones relevantes las aprueba una persona.</p>
+<p class="lead narrow">Neb es un plugin para Claude Code con el que los agentes de IA trabajan con la metodología del equipo. Las reglas viven en un repositorio compartido: cada agente sabe qué criterios aplicar, qué pasos seguir y qué debe documentar.</p>
 <div class="prompt">
 <p class="mono prompt-text"><span class="d">&gt; </span><span id="prompt-text">Instala o actualiza Neb siguiendo https://raw.githubusercontent.com/stradinov/neb/main/INSTALL.md</span></p>
 <button type="button" id="copy" class="copy" aria-live="polite">Copiar</button>
@@ -77,6 +78,17 @@
 {{/clones}}<div class="stat"><p class="num">MIT</p><p class="s sm">Código abierto, sin costo de uso</p></div>
 </div>
 <p class="s source">Fuente: <a href="https://github.com/stradinov/neb">github.com/stradinov/neb</a>. Corte: {{ cutoff_long }}{{#clones_stale}}; clones al {{ clones_date_long }}{{/clones_stale}}. Desarrollado y mantenido por Onibex, que lo utiliza a diario en sus propios proyectos.</p>
+</section>
+
+<section id="que-es" class="w sec">
+<p class="eb">Qué es Neb</p>
+<h2 class="h2">Las reglas del equipo, en un repositorio que el agente sigue</h2>
+<p class="lead">El equipo escribe sus reglas en un repositorio y Neb define cómo organizarlas. Con perfiles, la misma metodología se adapta al desarrollo de software, a una investigación o a la elaboración de documentos.</p>
+<div class="grid">
+<div class="card"><h3 class="h3">Memoria compartida</h3><p class="s">Los acuerdos, los planes y los resultados se guardan en el repositorio, no en la conversación. Es la idea de la memoria automática de Claude Code, llevada al equipo: otra persona retoma el proyecto sin reconstruir la sesión original.</p></div>
+<div class="card"><h3 class="h3">Trazabilidad de cada cambio</h3><p class="s">De cada cambio se puede consultar qué se pidió, qué se acordó, por qué se decidió así, qué pruebas se hicieron y qué quedó pendiente.</p></div>
+<div class="card"><h3 class="h3">Cambios con contexto</h3><p class="s">Ante una propuesta, el agente consulta las reglas de negocio y las decisiones anteriores, las contrasta con el estado actual del proyecto y avisa si contradice un acuerdo.</p></div>
+</div>
 </section>
 
 <section id="problema" class="w sec">
@@ -124,6 +136,20 @@
 <p class="term rec-body"><span class="hi"># Validación de correo en el registro</span><br><span class="d">Estado:&nbsp; </span>Cerrado<br><span class="d">Plan:&nbsp;&nbsp;&nbsp; </span>changes/plans/2026-12-05-validacion-correo.md<br><span class="d">Aprobó:&nbsp; </span>plan · cambio · entrega<br><span class="d">Pruebas: </span>4 de 4 casos</p>
 </div>
 <p class="s sm">Cada requerimiento deja un registro versionado junto al código.</p>
+</div>
+</div>
+<div class="core">
+<h3 class="h3 xl">El núcleo por dentro</h3>
+<p class="s lg core-text">Las reglas del núcleo se reparten en cinco carpetas. Los pasos de cada fase están en el centro: las reglas de operación los rigen, los principios orientan sus decisiones y de ellos salen los planes y los registros.</p>
+<div class="flow" role="img" aria-label="Diagrama de las carpetas del núcleo. Las reglas de operación de general/ rigen todas las fases de process/. Los principios y criterios de methodology/ orientan sus decisiones. Las herramientas opcionales de tooling/ apoyan la ejecución. De process/ salen los planes y los registros, y workflow/ define cómo conservarlos y actualizarlos.">
+<div class="flow-in">
+<div class="fin"><div class="node"><p class="mono cap">general/</p><p class="nt">Reglas de operación</p></div><p class="rel"><span class="rl">rigen todas las fases<span class="to"> → process/</span></span></p></div>
+<div class="fin"><div class="node"><p class="mono cap">methodology/</p><p class="nt">Principios y criterios</p></div><p class="rel"><span class="rl">orientan las decisiones<span class="to"> → process/</span></span></p></div>
+<div class="fin fin-opt"><div class="node"><p class="mono cap">tooling/</p><p class="nt">Herramientas opcionales</p></div><p class="rel"><span class="rl">apoyan la ejecución<span class="to"> → process/</span></span></p></div>
+</div>
+<div class="node node-main"><p class="mono cap">process/</p><p class="nt">Pasos y revisiones</p></div>
+<p class="rel"><span class="rl">genera planes y registros<span class="to"> → workflow/</span></span></p>
+<div class="node"><p class="mono cap">workflow/</p><p class="nt">Reglas para conservarlos y actualizarlos</p></div>
 </div>
 </div>
 </section>

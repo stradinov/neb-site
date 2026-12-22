@@ -115,6 +115,35 @@ a.card:hover{border-color:#2a5aa8}
 .rec-cap{padding:11px 18px;border-bottom:1px solid #17386e}
 .rec-body{font-size:13.5px;padding:16px 18px 18px}
 
+/* El núcleo por dentro: diagrama de carpetas */
+.core{display:flex;flex-direction:column;gap:14px;padding-top:44px}
+.core-text{max-width:720px}
+.flow{display:flex;flex-direction:column;padding-top:10px}
+.flow-in{display:flex;gap:0 16px}
+.fin{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
+.node{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:70px;background:#061f47;border:1px solid #2a5aa8;border-radius:12px;padding:12px 18px;box-sizing:border-box}
+.fin .node{flex:1 1 auto}
+.node .cap{color:#7ad7ff}
+.nt{font-weight:600;font-size:15.5px;line-height:1.3;color:#ffffff}
+.node-main{background:#0a3478;border-color:#4ec3ff}
+.node-main .cap{color:#cdeaff}
+.fin-opt .node{background:none;border-style:dashed;border-color:#6f8fc7}
+.fin-opt .cap{color:#8fa6c9}
+.rel{position:relative;display:flex;align-items:center;justify-content:center;height:58px;font-family:"Geist Mono",monospace;font-size:12.5px;line-height:18px;color:#a9bbd6;text-align:center}
+.rel::before{content:"";position:absolute;left:50%;top:0;bottom:2px;border-left:1px solid #2a5aa8}
+.rel::after{content:"";position:absolute;left:50%;bottom:0;margin-left:-5px;border-top:8px solid #2a5aa8;border-left:5px solid transparent;border-right:5px solid transparent}
+.fin-opt .rel::before{border-left-style:dashed}
+.rl{position:relative;background:#001434;padding:2px 10px}
+.to{display:none}
+@media (max-width:720px){
+.flow-in{flex-direction:column}
+.rel{display:block;height:auto;text-align:left;padding:8px 18px}
+.rel::before,.rel::after{display:none}
+.rl{background:none;padding:0}
+.rl::before{content:"↓ ";color:#6f8fc7}
+.fin .to{display:inline;color:#7ad7ff}
+}
+
 /* Pie */
 .foot{border-top:1px solid #17386e;background:#020d24}
 .foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 32px;padding-top:28px;padding-bottom:32px}

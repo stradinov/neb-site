@@ -1,6 +1,14 @@
 # Neb
 
-> Neb es una metodología de trabajo para Claude Code, distribuida como plugin de código abierto (licencia MIT). Establece fases, puntos de aprobación y registros trazables para el desarrollo asistido por IA: el agente sigue un método explícito y las decisiones relevantes las aprueba una persona. Lo desarrolla y mantiene Onibex, que lo utiliza a diario en sus propios proyectos.
+> Neb es un plugin de código abierto para Claude Code (licencia MIT) con el que los agentes de IA trabajan con la metodología del equipo. Las reglas viven en un repositorio compartido: cada agente sabe qué criterios aplicar, qué pasos seguir y qué debe documentar. Neb establece fases, puntos de aprobación y registros trazables: el agente sigue un método explícito y las decisiones relevantes las aprueba una persona. Lo desarrolla y mantiene Onibex, que lo utiliza a diario en sus propios proyectos.
+
+## Qué es Neb
+
+El equipo escribe sus reglas en un repositorio y Neb define cómo organizarlas. Con perfiles, la misma metodología se adapta al desarrollo de software, a una investigación o a la elaboración de documentos.
+
+- Memoria compartida: los acuerdos, los planes y los resultados se guardan en el repositorio, no en la conversación. Es la idea de la memoria automática de Claude Code, llevada al equipo: otra persona retoma el proyecto sin reconstruir la sesión original.
+- Trazabilidad de cada cambio: se puede consultar qué se pidió, qué se acordó, por qué se decidió así, qué pruebas se hicieron y qué quedó pendiente.
+- Cambios con contexto: ante una propuesta, el agente consulta las reglas de negocio y las decisiones anteriores, las contrasta con el estado actual del proyecto y avisa si contradice un acuerdo.
 
 ## Estado del proyecto
 
@@ -24,6 +32,14 @@ Neb se ensambla en tres capas al iniciar la sesión. Cada capa acota o amplía l
 - Capa personal: idioma, atajos y reglas de cada integrante.
 
 El núcleo se actualiza sin modificar la capa del equipo, y esta cambia sin modificar el núcleo. Cada requerimiento deja un registro versionado junto al código.
+
+Las reglas del núcleo se reparten en cinco carpetas:
+
+- `general/`: reglas de operación, que rigen todas las fases.
+- `methodology/`: principios y criterios, que orientan las decisiones.
+- `process/`: pasos y revisiones de cada fase; de ellos salen los planes y los registros.
+- `workflow/`: reglas para conservar y actualizar esos planes y registros.
+- `tooling/`: herramientas opcionales, que apoyan la ejecución.
 
 ## Instalación
 

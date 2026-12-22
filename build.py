@@ -41,8 +41,8 @@ MESES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
          "agosto", "septiembre", "octubre", "noviembre", "diciembre")
 MESES_CORTOS = ("ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic")
 
-DESCRIPCION = ("Metodología de trabajo para Claude Code: fases, puntos de aprobación "
-               "y registros trazables para el desarrollo asistido por IA.")
+DESCRIPCION = ("Plugin de código abierto para Claude Code: los agentes de IA trabajan con la metodología "
+               "del equipo, con fases, puntos de aprobación y registros trazables.")
 
 
 class BuildError(Exception):

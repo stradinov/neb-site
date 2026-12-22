@@ -63,6 +63,17 @@ class TestPagina(BuildCase):
             self.assertNotIn(literal, page)
             self.assertNotIn(literal, llms)
 
+    def test_introduccion_y_carpetas_del_nucleo(self):
+        page = self.build()
+        llms = (self.out / "llms.txt").read_text(encoding="utf-8")
+        self.assertIn('<section id="que-es"', page)
+        self.assertIn('href="#que-es"', page)
+        self.assertLess(page.index('id="que-es"'), page.index('id="problema"'))
+        self.assertIn("## Qué es Neb", llms)
+        for carpeta in ("general/", "methodology/", "process/", "workflow/", "tooling/"):
+            self.assertIn(f'<p class="mono cap">{carpeta}</p>', page)
+            self.assertIn(f"`{carpeta}`", llms)
+
     def test_la_plantilla_no_lleva_cifras_escritas(self):
         template = (ROOT / "src" / "index.html").read_text(encoding="utf-8")
         for literal in LITERALES_DEL_DISENO:
