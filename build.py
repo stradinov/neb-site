@@ -27,6 +27,7 @@ BASE_URL = "https://neb.onibex.tech/"
 TZ = timezone(timedelta(hours=-6))
 MAX_COUNT = 10_000_000
 DIST_MARK = ".neb-site-dist"
+GOOGLE_FILE = "google39c106832f86ad7a.html"  # verificación de Search Console; se copia tal cual
 FIRST_RELEASE = date(2026, 6, 2)  # Neb 1.0.0
 
 VERSION_RE = re.compile(r"[0-9]{1,6}\.[0-9]{1,6}\.[0-9]{1,6}")
@@ -317,6 +318,7 @@ def build(stats, clones: dict | None, out: Path, base_url: str = BASE_URL,
     tmp.mkdir(parents=True)
     (tmp / DIST_MARK).write_text("", encoding="utf-8")
     shutil.copytree(src / "assets", tmp / "assets")
+    shutil.copyfile(src / GOOGLE_FILE, tmp / GOOGLE_FILE)
     for name, text in files.items():
         (tmp / name).write_text(text, encoding="utf-8", newline="\n")
     tmp.rename(out)

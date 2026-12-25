@@ -101,7 +101,10 @@ class TestPagina(BuildCase):
     def test_archivos_de_salida(self):
         self.build()
         names = sorted(p.name for p in self.out.iterdir())
-        self.assertEqual(names, [build.DIST_MARK, "assets", "index.html", "llms.txt", "robots.txt", "sitemap.xml"])
+        self.assertEqual(names, [build.DIST_MARK, "assets", build.GOOGLE_FILE, "index.html", "llms.txt", "robots.txt",
+                                 "sitemap.xml"])
+        self.assertEqual((self.out / build.GOOGLE_FILE).read_bytes(),
+                         b"google-site-verification: google39c106832f86ad7a.html")
         self.assertIn("Sitemap: https://neb.onibex.tech/sitemap.xml", (self.out / "robots.txt").read_text())
         sitemap = (self.out / "sitemap.xml").read_text()
         self.assertIn("<loc>https://neb.onibex.tech/</loc><lastmod>2026-12-01</lastmod>", sitemap)
