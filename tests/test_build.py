@@ -48,7 +48,7 @@ class TestPagina(BuildCase):
                          '<p class="num">321</p>',
                          '<p class="num">1,654</p>',
                          '<p class="num">15</p>',
-                         "Total de descargas y actualizaciones desde el 30 de noviembre de 2026. No equivale a personas",
+                         "Total de descargas y actualizaciones desde el 30 de noviembre de 2026",
                          "Corte: 1 de diciembre de 2026.",
                          "Las 321 versiones de Neb",
                          "Las 321 versiones, con el detalle",
@@ -87,7 +87,7 @@ class TestPagina(BuildCase):
         for esperado in ("Versión actual: 9.9.9, del 30 de noviembre de 2026",
                          "desde junio de 2026: 321",
                          "Commits en la rama principal: 1,654",
-                         "al 1 de diciembre de 2026: 15. No equivale a personas",
+                         "al 1 de diciembre de 2026: 15",
                          "Corte: 1 de diciembre de 2026.",
                          "robot@onibex.com"):
             self.assertIn(esperado, llms)
@@ -148,7 +148,7 @@ class TestClones(BuildCase):
             self.assertNotIn(ausente, page)
         llms = (self.out / "llms.txt").read_text(encoding="utf-8")
         self.assertIn("- Total de descargas y actualizaciones (clones del repositorio) del 30 de noviembre de 2026 "
-                      "al 1 de diciembre de 2026: 15. No equivale a personas", llms)
+                      "al 1 de diciembre de 2026: 15\n", llms)
         self.assertNotIn("Clones únicos", llms)
 
     def test_el_acumulado_suma_los_dias_que_ya_salieron_de_la_ventana(self):
